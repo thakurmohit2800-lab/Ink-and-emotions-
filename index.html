@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f6f2">
+<title>Ink & Emotions — A personal writing space</title>
+<style>
+:root{--bg:#f7f6f2;--paper:#fffefa;--ink:#20211f;--muted:#777970;--line:#e7e5de;--accent:#8b5e4b;--soft:#f0ebe5;--shadow:0 16px 50px rgba(35,31,27,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 28px}.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{font-family:Georgia,serif;font-size:23px;letter-spacing:-.7px}.brand span{color:var(--accent)}.top-note{font-size:12px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase}.hero{padding:74px 0 55px;max-width:760px}.eyebrow{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--accent);font-weight:700}.hero h1{font-family:Georgia,serif;font-size:clamp(42px,7vw,72px);font-weight:400;line-height:1.04;letter-spacing:-2px;margin:18px 0}.hero p{color:var(--muted);font-family:Georgia,serif;font-size:19px;max-width:590px;margin:0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:30px;padding:8px 14px;font-size:13px}.chip.active{background:var(--ink);color:white;border-color:var(--ink)}.actions{display:flex;gap:9px;align-items:center}.search{width:190px;border:1px solid var(--line);background:var(--paper);padding:10px 13px;border-radius:7px;outline:none}.btn{border:0;background:var(--ink);color:white;padding:11px 17px;border-radius:7px;font-size:13px;font-weight:650}.btn:hover{background:var(--accent)}.btn.light{background:var(--paper);color:var(--ink);border:1px solid var(--line)}.btn.light:hover{border-color:var(--accent);color:var(--accent)}.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:28px 0 75px}.post{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:23px;min-height:230px;display:flex;flex-direction:column;transition:.2s;cursor:pointer}.post:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.meta{font-size:11px;color:var(--accent);letter-spacing:1.1px;text-transform:uppercase;font-weight:700}.post h2{font:normal 25px/1.2 Georgia,serif;margin:15px 0 10px;letter-spacing:-.4px}.excerpt{color:var(--muted);font:15px/1.55 Georgia,serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.post-foot{margin-top:auto;padding-top:23px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.empty{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--muted);border:1px dashed #d9d5cc;border-radius:10px}.empty strong{display:block;font:26px Georgia,serif;color:var(--ink);margin-bottom:8px}.footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px}.overlay{position:fixed;inset:0;background:rgba(25,24,22,.48);display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.show{display:flex}.modal{background:var(--paper);width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:12px;padding:28px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modal-head h2{font:30px Georgia,serif;margin:0}.x{border:0;background:transparent;font-size:25px;color:var(--muted)}label{display:block;font-size:12px;color:var(--muted);margin:14px 0 6px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:7px;background:white;outline:none}.field:focus,.search:focus{border-color:var(--accent)}textarea.field{min-height:260px;resize:vertical;font:16px/1.7 Georgia,serif}.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.modal-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}.right-actions{display:flex;gap:9px}.hint{font-size:11px;color:var(--muted)}.reader{font:18px/1.85 Georgia,serif;white-space:pre-wrap;margin:25px 0;color:#3c3b37}.reader-title{font:40px/1.1 Georgia,serif;margin:15px 0}.reader-tools{display:flex;gap:8px;flex-wrap:wrap}.notice{font-size:12px;color:var(--muted);background:var(--soft);padding:11px 13px;border-radius:7px;margin-top:15px}
+@media(max-width:800px){.posts{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.wrap{padding:0 18px}.top{height:66px}.top-note{display:none}.hero{padding:55px 0 40px}.hero h1{letter-spacing:-1.4px}.toolbar{align-items:flex-start}.actions{width:100%}.search{flex:1;width:auto}.posts{grid-template-columns:1fr;padding-top:18px}.post{min-height:195px}.row2{grid-template-columns:1fr}.modal{padding:20px}.footer{flex-direction:column}.reader-title{font-size:33px}}
+</style>
+</head>
+<body>
+<header class="wrap top"><div class="brand">Ink <span>&</span> Emotions</div><div class="top-note">A personal writing space</div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Words, thoughts & stories</div><h1>Some feelings<br>deserve a page.</h1><p>A quiet corner for stories, scripts, blogs and everything that finds its way into words.</p></section>
+<section class="toolbar">
+ <div class="filters" id="filters">
+  <button class="chip active" data-filter="All">All writing</button><button class="chip" data-filter="Blog">Blogs</button><button class="chip" data-filter="Story">Stories</button><button class="chip" data-filter="Script">Scripts</button><button class="chip" data-filter="Poetry">Poetry</button>
+ </div>
+ <div class="actions"><input class="search" id="search" placeholder="Search writing…" aria-label="Search writing"><button class="btn" id="newPost">＋ New post</button></div>
+</section>
+<section class="posts" id="posts"></section>
+</main>
+<footer class="wrap footer"><span>© <span id="year"></span> Ink & Emotions · Mohit Thakur</span><span>Written with feeling. Shared with care.</span></footer>
+
+<div class="overlay" id="editorOverlay" role="dialog" aria-modal="true" aria-label="Post editor">
+ <div class="modal">
+  <div class="modal-head"><h2 id="editorHeading">Create a new post</h2><button class="x" id="closeEditor" aria-label="Close">×</button></div>
+  <form id="postForm">
+   <label for="title">Title</label><input class="field" id="title" maxlength="120" required placeholder="Give your writing a title">
+   <div class="row2"><div><label for="type">Type</label><select class="field" id="type"><option>Blog</option><option>Story</option><option>Script</option><option>Poetry</option><option>Article</option></select></div><div><label for="language">Language</label><select class="field" id="language"><option>Hindi</option><option>English</option><option>Hinglish</option></select></div></div>
+   <label for="body">Your writing</label><textarea class="field" id="body" required placeholder="Start writing here…"></textarea>
+   <div class="modal-actions"><span class="hint">Your posts are saved in this browser on this device.</span><div class="right-actions"><button type="button" class="btn light" id="saveDraft">Save draft</button><button type="submit" class="btn" id="publishBtn">Publish post</button></div></div>
+  </form>
+ </div>
+</div>
+
+<div class="overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-label="Read post">
+ <div class="modal"><div class="modal-head"><div class="eyebrow" id="readerMeta"></div><button class="x" id="closeReader" aria-label="Close">×</button></div><h2 class="reader-title" id="readerTitle"></h2><div class="hint" id="readerDate"></div><div class="reader" id="readerBody"></div><div class="reader-tools"><button class="btn light" id="editPost">Edit</button><button class="btn light" id="deletePost">Delete</button><button class="btn light" id="sharePost">Share</button></div></div>
+</div>
+<script>
+const KEY='ink-emotions-posts-v1';
+let posts=JSON.parse(localStorage.getItem(KEY)||'[]'), filter='All', editingId=null, readingId=null;
+const $=id=>document.getElementById(id);
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(posts));
+const dateLabel=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+function render(){
+ const q=$('search').value.toLowerCase().trim();
+ const shown=posts.filter(p=>(filter==='All'||p.type===filter)&&(!q||(p.title+' '+p.body+' '+p.language+' '+p.type).toLowerCase().includes(q)));
+ $('posts').innerHTML=shown.length?shown.sort((a,b)=>new Date(b.updated)-new Date(a.updated)).map(p=>`<article class="post" data-id="${p.id}" tabindex="0"><div class="meta">${escapeHTML(p.type)} · ${escapeHTML(p.language)}</div><h2>${escapeHTML(p.title)}</h2><div class="excerpt">${escapeHTML(p.body.slice(0,190))}${p.body.length>190?'…':''}</div><div class="post-foot"><span>${p.status==='draft'?'DRAFT':'PUBLISHED'}</span><span>${dateLabel(p.updated)}</span></div></article>`).join(''):`<div class="empty"><strong>${q?'No matching writing yet.':'Your page is waiting for its first words.'}</strong>${q?'Try another search.':'Create your first blog, story, script or poem when you are ready.'}</div>`;
+ document.querySelectorAll('.post').forEach(el=>{el.addEventListener('click',()=>openReader(el.dataset.id));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openReader(el.dataset.id)}})});
+}
+function openEditor(post=null){
+ editingId=post?.id||null;$('editorHeading').textContent=post?'Edit your writing':'Create a new post';
+ $('title').value=post?.title||'';$('type').value=post?.type||'Blog';$('language').value=post?.language||'Hindi';$('body').value=post?.body||'';
+ $('publishBtn').textContent=post?.status==='published'?'Update post':'Publish post';$('editorOverlay').classList.add('show');$('title').focus();
+}
+function closeEditor(){$('editorOverlay').classList.remove('show');editingId=null}
+function savePost(status){
+ const title=$('title').value.trim(),body=$('body').value.trim();if(!title||!body){alert('Please add a title and your writing first.');return}
+ const now=new Date().toISOString(),existing=posts.find(p=>p.id===editingId);
+ const p={id:editingId||String(Date.now()),title,body,type:$('type').value,language:$('language').value,status,created:existing?.created||now,updated:now};
+ if(existing)posts=posts.map(x=>x.id===editingId?p:x);else posts.push(p);
+ save();closeEditor();$('readerOverlay').classList.remove('show');render();
+}
+function openReader(id){
+ const p=posts.find(x=>x.id===id);if(!p)return;readingId=id;
+ $('readerMeta').textContent=p.type+' · '+p.language+' · '+p.status;
+ $('readerTitle').textContent=p.title;$('readerDate').textContent=dateLabel(p.updated);$('readerBody').textContent=p.body;
+ $('readerOverlay').classList.add('show');
+}
+$('newPost').onclick=()=>openEditor();$('closeEditor').onclick=closeEditor;$('closeReader').onclick=()=>$('readerOverlay').classList.remove('show');
+$('postForm').onsubmit=e=>{e.preventDefault();savePost('published')};$('saveDraft').onclick=()=>savePost('draft');
+$('editPost').onclick=()=>{const p=posts.find(x=>x.id===readingId);$('readerOverlay').classList.remove('show');openEditor(p)};
+$('deletePost').onclick=()=>{if(confirm('Delete this post? This cannot be undone.')){posts=posts.filter(x=>x.id!==readingId);save();$('readerOverlay').classList.remove('show');render()}};
+$('sharePost').onclick=async()=>{const p=posts.find(x=>x.id===readingId);const text=p.title+'\\n\\n'+p.body;try{if(navigator.share)await navigator.share({title:p.title,text});else{await navigator.clipboard.writeText(text);alert('Writing copied to clipboard.')}}catch(e){}};
+$('search').addEventListener('input',render);
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));render()});
+['editorOverlay','readerOverlay'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)$(id).classList.remove('show')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeEditor();$('readerOverlay').classList.remove('show')}});
+$('year').textContent=new Date().getFullYear();render();
+</script>
+</body></html>
