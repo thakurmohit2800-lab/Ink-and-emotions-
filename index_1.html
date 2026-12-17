@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink &amp; Emotions</title>
+<meta name="description" content="Mohit Thakur ki shayari, kavita, kahaniyan aur vichar.">
+<meta name="theme-color" content="#f3f5f8">
+<style>
+:root{
+  --paper:#f3f5f8; --ink:#1d2b53; --margin:#c8413b; --pencil:#667089; --rule:#d5dbe6;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#14182b; --ink:#e6e9f5; --margin:#ef7a72; --pencil:#97a0bd; --rule:#262c47; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Noto Serif Devanagari","Noto Serif",Georgia,"Times New Roman",serif;
+  font-size:18px; line-height:1.6;
+}
+.wrap{max-width:640px; margin:0 auto; padding:28px 18px 60px 22px; border-left:2px solid var(--margin); margin-left:max(12px, calc((100vw - 640px) / 2));}
+@media (max-width:660px){ .wrap{margin-left:14px;} }
+header{padding-bottom:18px; border-bottom:1px solid var(--rule); margin-bottom:6px}
+h1{font-size:34px; line-height:1.15; margin:0 0 6px; font-weight:700; letter-spacing:.2px}
+.tag{margin:0; color:var(--pencil); font-size:16px}
+nav{display:flex; flex-wrap:wrap; gap:6px 4px; margin:14px 0 4px}
+nav button{
+  font:inherit; font-size:15px; color:var(--pencil); background:none; border:0;
+  border-bottom:2px solid transparent; padding:6px 10px 4px; cursor:pointer;
+}
+nav button[aria-pressed="true"]{color:var(--ink); border-bottom-color:var(--margin); font-weight:700}
+nav button:focus-visible, .act:focus-visible, a:focus-visible{outline:2px solid var(--margin); outline-offset:2px}
+.post{padding:26px 0 22px; border-bottom:1px solid var(--rule)}
+.post h2{font-size:24px; line-height:1.25; margin:0 0 6px}
+.post h2 a{color:inherit; text-decoration:none}
+.meta{display:flex; flex-wrap:wrap; gap:2px 14px; color:var(--pencil); font-size:14px; margin-bottom:14px}
+.text{
+  white-space:pre-wrap; word-wrap:break-word; line-height:32px;
+  background-image:linear-gradient(to bottom, transparent 31px, var(--rule) 31px);
+  background-size:100% 32px;
+}
+.more{display:inline-block; margin-top:10px; color:var(--margin); font-size:16px}
+.actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.act{
+  font:inherit; font-size:15px; color:var(--ink); background:none; cursor:pointer;
+  border:1px solid var(--rule); border-radius:6px; padding:7px 14px; text-decoration:none;
+}
+.act[aria-pressed="true"]{border-color:var(--margin); color:var(--margin); font-weight:700}
+.back{display:inline-block; margin:18px 0 0; color:var(--margin); font-size:16px}
+.empty{color:var(--pencil); padding:30px 0}
+#comments{margin-top:26px}
+footer{margin-top:34px; color:var(--pencil); font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Ink &amp; Emotions</h1>
+    <p class="tag" id="tag">Mohit Thakur ki likhi hui shayari, kahaniyan aur vichar.</p>
+    <nav id="filters" aria-label="Post ka type"></nav>
+  </header>
+  <main id="app"></main>
+  <footer>&copy; Ink &amp; Emotions, Mohit Thakur. Saari rachnayein meri apni hain, bina poochhe copy mat karna.</footer>
+</div>
+
+<script src="posts.js"></script>
+<script>
+(function(){
+  var S = window.SITE || {};
+  var P = window.POSTS || [];
+  var app = document.getElementById("app");
+  var filters = document.getElementById("filters");
+  var current = "Sab";
+
+  function loadLikes(){ try{ return JSON.parse(localStorage.getItem("ie_likes") || "{}"); }catch(e){ return {}; } }
+  function saveLikes(){ try{ localStorage.setItem("ie_likes", JSON.stringify(liked)); }catch(e){} }
+  var liked = loadLikes();
+
+  function el(tag, cls, txt){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(txt != null) n.textContent = txt;
+    return n;
+  }
+
+  function fmtDate(d){
+    try{
+      return new Date(d + "T00:00:00").toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"});
+    }catch(e){ return d || ""; }
+  }
+
+  function postUrl(p){ return location.href.split("#")[0] + "#" + p.id; }
+
+  function share(p){
+    var url = postUrl(p);
+    if(navigator.share){
+      navigator.share({title:p.title, text:p.title + " - Ink & Emotions", url:url}).catch(function(){});
+    }else{
+      window.open("https://wa.me/?text=" + encodeURIComponent(p.title + " - Ink & Emotions\n" + url), "_blank");
+    }
+  }
+
+  function loadComments(p){
+    if(!S.disqusShortname) return;
+    var url = postUrl(p);
+    window.disqus_config = function(){ this.page.url = url; this.page.identifier = p.id; };
+    var s = document.createElement("script");
+    s.src = "https://" + S.disqusShortname + ".disqus.com/embed.js";
+    s.setAttribute("data-timestamp", +new Date());
+    document.body.appendChild(s);
+  }
+
+  function buildPost(p, full){
+    var a = el("article", "post");
+    var h = el("h2");
+    if(full){ h.textContent = p.title; }
+    else{
+      var link = el("a", null, p.title);
+      link.href = "#" + p.id;
+      h.appendChild(link);
+    }
+    a.appendChild(h);
+
+    var m = el("div", "meta");
+    m.appendChild(el("span", null, p.type));
+    m.appendChild(el("span", null, p.lang));
+    m.appendChild(el("span", null, fmtDate(p.date)));
+    a.appendChild(m);
+
+    var text = p.text || "";
+    var long = !full && text.length > 420;
+    a.appendChild(el("div", "text", long ? text.slice(0, 380).replace(/\s+$/, "") + "..." : text));
+    if(long){
+      var more = el("a", "more", "Poora padho");
+      more.href = "#" + p.id;
+      a.appendChild(more);
+    }
+
+    var acts = el("div", "actions");
+    var like = el("button", "act", liked[p.id] ? "Pasand aaya" : "Pasand hai");
+    like.type = "button";
+    like.setAttribute("aria-pressed", liked[p.id] ? "true" : "false");
+    like.onclick = function(){
+      if(liked[p.id]) delete liked[p.id]; else liked[p.id] = 1;
+      saveLikes();
+      like.textContent = liked[p.id] ? "Pasand aaya" : "Pasand hai";
+      like.setAttribute("aria-pressed", liked[p.id] ? "true" : "false");
+    };
+    acts.appendChild(like);
+
+    var sh = el("button", "act", "Share karo");
+    sh.type = "button";
+    sh.onclick = function(){ share(p); };
+    acts.appendChild(sh);
+
+    if(S.disqusShortname && !full){
+      var c = el("a", "act", "Comments");
+      c.href = "#" + p.id;
+      acts.appendChild(c);
+    }
+    a.appendChild(acts);
+    return a;
+  }
+
+  function buildFilters(){
+    var seen = {}, types = ["Sab"];
+    P.forEach(function(p){ if(!seen[p.type]){ seen[p.type] = 1; types.push(p.type); } });
+    filters.textContent = "";
+    types.forEach(function(t){
+      var b = el("button", null, t);
+      b.type = "button";
+      b.setAttribute("aria-pressed", t === current ? "true" : "false");
+      b.onclick = function(){
+        current = t;
+        if(location.hash){ location.hash = ""; } else { render(); }
+      };
+      filters.appendChild(b);
+    });
+  }
+
+  function render(){
+    var id = decodeURIComponent(location.hash.replace(/^#/, ""));
+    var one = null;
+    for(var i = 0; i < P.length; i++){ if(P[i].id === id){ one = P[i]; break; } }
+    app.textContent = "";
+
+    if(one){
+      filters.style.display = "none";
+      document.title = one.title + " - Ink & Emotions";
+      var back = el("a", "back", "\u2190 Saari posts");
+      back.href = "#";
+      back.onclick = function(e){ e.preventDefault(); history.pushState("", document.title, location.pathname + location.search); render(); };
+      app.appendChild(back);
+      app.appendChild(buildPost(one, true));
+      if(S.disqusShortname){
+        var box = el("div"); box.id = "comments";
+        var th = el("div"); th.id = "disqus_thread";
+        box.appendChild(th);
+        app.appendChild(box);
+        loadComments(one);
+      }
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    filters.style.display = "";
+    document.title = "Ink & Emotions";
+    buildFilters();
+    var list = P.filter(function(p){ return current === "Sab" || p.type === current; });
+    if(!list.length){
+      app.appendChild(el("p", "empty", "Abhi yahan kuch nahi likha gaya. Jaldi wapas aana."));
+      return;
+    }
+    list.forEach(function(p){ app.appendChild(buildPost(p, false)); });
+  }
+
+  window.addEventListener("hashchange", render);
+  render();
+})();
+</script>
+</body>
+</html>
