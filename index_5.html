@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink & Emotions — Mohit Thakur</title>
+<meta name="description" content="शायरी, कहानियाँ, कविताएँ और ब्लॉग — Mohit Thakur का लिखने का कोना।">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f3ec;--card:#fffdf8;--ink:#1f1a17;--mute:#7a6f66;--line:#e6ddd0;--acc:#b4532a;--acc2:#8a3b1a;--soft:#f1e6d8}
+@media (prefers-color-scheme:dark){:root{--bg:#14110f;--card:#1d1916;--ink:#f1e9df;--mute:#a1958a;--line:#2e2822;--acc:#e8905f;--acc2:#f2a679;--soft:#272019}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif}
+.serif{font-family:"Tiro Devanagari Hindi",Georgia,serif}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:980px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-family:"Tiro Devanagari Hindi",Georgia,serif;font-size:21px;text-decoration:none}
+.logo b{color:var(--acc)}
+nav a{font-size:14px;text-decoration:none;margin-left:14px;color:var(--mute)}
+nav a:hover{color:var(--acc)}
+.wrap{max-width:980px;margin:auto;padding:0 18px}
+.hero{padding:64px 0 36px;text-align:center}
+.hero small{letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-size:12px}
+.hero h1{font-family:"Tiro Devanagari Hindi",Georgia,serif;font-weight:400;font-size:clamp(34px,8vw,60px);line-height:1.2;margin:14px 0}
+.hero p{color:var(--mute);max-width:520px;margin:0 auto 22px}
+.btn{display:inline-block;border:0;border-radius:99px;padding:11px 22px;background:var(--acc);color:#fff;font:500 14px Poppins,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:active{transform:scale(.97)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 18px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 16px;font:500 13px Poppins;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;cursor:pointer;transition:.2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px -16px rgba(0,0,0,.35)}
+.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.card h3{font-family:"Tiro Devanagari Hindi",Georgia,serif;font-weight:400;font-size:23px;margin:8px 0}
+.card p{color:var(--mute);font-size:14px;margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-family:"Tiro Devanagari Hindi",serif}
+.meta{margin-top:auto;font-size:12px;color:var(--mute);display:flex;justify-content:space-between}
+section.box{background:var(--soft);border-radius:24px;padding:34px 22px;margin:10px 0 28px;text-align:center}
+section.box h2{font-family:"Tiro Devanagari Hindi",Georgia,serif;font-weight:400;font-size:30px;margin:0 0 8px}
+section.box p{color:var(--mute);max-width:460px;margin:0 auto 18px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.qr{width:190px;height:190px;border-radius:16px;background:#fff;border:1px solid var(--line);margin:6px auto 14px;display:grid;place-items:center;overflow:hidden;color:#666;font-size:12px;padding:10px}
+.qr img{width:100%;height:100%;object-fit:contain}
+.upi{display:inline-flex;gap:10px;align-items:center;background:var(--card);border:1px dashed var(--acc);border-radius:12px;padding:8px 14px;font-weight:500;margin:4px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:26px 0 40px;border-top:1px solid var(--line)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:680px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:26px 22px 34px;animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:24px}}
+.sheet h2{font-family:"Tiro Devanagari Hindi",Georgia,serif;font-weight:400;font-size:32px;margin:6px 0 16px;line-height:1.25}
+.body{font-family:"Tiro Devanagari Hindi",Georgia,serif;font-size:19px;line-height:1.95;white-space:pre-wrap}
+.acts{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.x{float:right;background:none;border:0;font-size:28px;color:var(--mute);cursor:pointer;line-height:1}
+.like.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px Poppins,sans-serif;margin:5px 0 12px}
+textarea{min-height:170px;font-family:"Tiro Devanagari Hindi",serif;font-size:17px}
+label{font-size:13px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:30}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="#top">Ink <b>&</b> Emotions</a>
+  <nav><a href="#posts">लेखन</a><a href="#follow">Follow</a><a href="#support">Support</a></nav>
+</div></header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <small>A personal writing space</small>
+    <h1>कुछ एहसासों को<br>एक पन्ना चाहिए।</h1>
+    <p>शायरी, कहानियाँ, कविताएँ, स्क्रिप्ट और ब्लॉग — सब कुछ जो लफ़्ज़ों में उतर आया।</p>
+    <div class="row"><a class="btn" href="#posts">पढ़ना शुरू करें</a><a class="btn ghost" href="#follow">मुझे Follow करें</a></div>
+  </div>
+
+  <div id="posts">
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <section class="box" id="follow">
+    <h2>मेरे साथ जुड़िए</h2>
+    <p>नई शायरी और कहानी सबसे पहले पाने के लिए Follow करें।</p>
+    <div class="row" id="socials"></div>
+  </section>
+
+  <section class="box" id="support">
+    <h2>मेरे सफ़र में साथ दीजिए ❤️</h2>
+    <p>अगर मेरा लिखा आपको छू गया, तो इस सफ़र को आगे बढ़ाने में छोटा-सा सहयोग कर सकते हैं। हर रुपया मायने रखता है।</p>
+    <div class="qr" id="qr"></div>
+    <div><span class="upi">UPI: <span id="upiTxt"></span> <button class="chip" id="copyUpi">Copy</button></span></div>
+    <div><span class="upi">📱 <span id="phTxt"></span></span></div>
+    <div class="row" style="margin-top:12px"><a class="btn" id="payBtn" href="#">UPI से सीधे भेजें</a></div>
+  </section>
+</main>
+
+<footer>© Ink & Emotions · Mohit Thakur<br>Written with feeling. Shared with care.<br><a href="#" id="ownerBtn" style="opacity:.45;font-size:12px">मालिक लॉगिन</a></footer>
+
+<div class="modal" id="reader"><div class="sheet" id="sheet"></div></div>
+<div class="modal" id="writer"><div class="sheet">
+  <button class="x" onclick="closeAll()">×</button>
+  <h2 id="wh">नया पोस्ट</h2>
+  <label>Title</label><input id="wt">
+  <label>Type</label><select id="wk"><option>Shayari</option><option>Poetry</option><option>Story</option><option>Script</option><option>Blog</option></select>
+  <label>Writing</label><textarea id="wb"></textarea>
+  <button class="btn" id="pub">Publish करें</button>
+</div></div>
+<button class="btn" id="fab" style="position:fixed;right:18px;bottom:22px;display:none;z-index:6;box-shadow:0 8px 20px rgba(0,0,0,.3)">＋ नया पोस्ट</button>
+<div class="modal" id="loginm"><div class="sheet"><button class="x" onclick="closeAll()">×</button><h2>मालिक लॉगिन</h2><label>Email</label><input id="le" type="email" value="mohitink22@gmail.com"><label>Password</label><input id="lp" type="password"><button class="btn" id="lgo">Login</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONFIG={
+  upi:"7260088648-2@axl", phone:"+91 7260088648", qr:"qr.png", name:"Mohit Thakur",
+  socials:[
+    {t:"Instagram",u:"https://instagram.com/yourhandle"},
+    {t:"YouTube",u:"https://youtube.com/@yourhandle"},
+    {t:"WhatsApp Channel",u:"https://whatsapp.com/channel/xxxx"}
+  ]
+};
+const OWNER_EMAIL="mohitink22@gmail.com";
+let POSTS=[],isOwner=false,editing=null,filter="All",loaded=false;
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),7000)}
+function render(){
+  const kinds=["All",...new Set(POSTS.map(p=>p.kind))];
+  $("#chips").innerHTML=kinds.map(k=>`<button class="chip ${k===filter?"on":""}" data-k="${esc(k)}">${esc(k)}</button>`).join("");
+  const list=POSTS.filter(p=>filter==="All"||p.kind===filter);
+  $("#grid").innerHTML=list.length?list.map(p=>`<article class="card" data-id="${p.id}"><span class="tag">${esc(p.kind)}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="meta"><span>${esc(p.date)}</span><span>❤️ ${p.likes||0} · 👁 ${p.views||0}</span></div></article>`).join(""):`<p style="grid-column:1/-1;text-align:center;color:var(--mute);padding:30px 0">${loaded?"अभी कोई पोस्ट नहीं है। जल्द ही कुछ नया आएगा ✍️":"लोड हो रहा है…"}</p>`;
+}
+$("#chips").onclick=e=>{const k=e.target.dataset.k;if(k){filter=k;render()}};
+$("#grid").onclick=e=>{const c=e.target.closest(".card");if(c)location.hash=c.dataset.id};
+function open(id){
+  const p=POSTS.find(x=>x.id===id);if(!p)return;
+  const liked=store.get("like:"+id,0);
+  $("#sheet").innerHTML=`<button class="x" onclick="closeAll()">×</button><span class="tag">${esc(p.kind)} · ${esc(p.date)} · 👁 ${p.views||0}</span><h2>${esc(p.title)}</h2><div class="body"></div><div class="acts"><button class="btn ghost like ${liked?"on":""}" id="lk">${liked?"❤️":"🤍"} ${p.likes||0}</button><button class="btn ghost" id="sh">Share</button><a class="btn ghost" href="#support" onclick="closeAll()">Support ❤️</a>${isOwner?`<button class="btn ghost" id="ed">Edit</button><button class="btn ghost" id="dl">Delete</button>`:""}</div>`;
+  $("#sheet .body").textContent=p.text;
+  $("#lk").onclick=()=>{store.set("like:"+id,liked?0:1);window.fb&&window.fb.bump(id,"likes",liked?-1:1)};
+  $("#sh").onclick=async()=>{const u=location.href.split("#")[0]+"#"+id;if(navigator.share){try{await navigator.share({title:p.title,url:u})}catch(e){}}else{try{await navigator.clipboard.writeText(u);toast("Link copy हो गया")}catch(e){toast(u)}}};
+  if(isOwner){$("#ed").onclick=()=>openWriter(p);$("#dl").onclick=()=>{if($("#dl").dataset.s){window.fb.remove(id).then(()=>{closeAll();toast("Delete हो गया")})}else{$("#dl").dataset.s=1;$("#dl").textContent="पक्का? फिर दबाएँ"}}}
+  $("#reader").classList.add("on");
+  if(!store.get("v:"+id,0)){store.set("v:"+id,1);window.fb&&window.fb.bump(id,"views",1)}
+}
+function openWriter(p){editing=p?p.id:null;$("#wt").value=p?p.title:"";$("#wk").value=p?p.kind:"Shayari";$("#wb").value=p?p.text:"";$("#wh").textContent=p?"पोस्ट Edit करें":"नया पोस्ट";document.querySelectorAll(".modal").forEach(m=>m.classList.remove("on"));$("#writer").classList.add("on")}
+function closeAll(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("on"));if(location.hash)history.replaceState(null,"",location.pathname)}
+document.querySelectorAll(".modal").forEach(m=>m.onclick=e=>{if(e.target===m)closeAll()});
+function route(){const h=location.hash.slice(1);if(POSTS.some(p=>p.id===h))open(h)}
+addEventListener("hashchange",route);
+window.setPosts=l=>{POSTS=l;loaded=true;render();const o=$("#reader").classList.contains("on");const h=location.hash.slice(1);if(o&&POSTS.some(p=>p.id===h))open(h);else if(!o)route()};
+window.setOwner=v=>{isOwner=v;$("#fab").style.display=v?"block":"none";$("#ownerBtn").textContent=v?"Logout":"मालिक लॉगिन"};
+$("#fab").onclick=()=>openWriter(null);
+$("#ownerBtn").onclick=e=>{e.preventDefault();if(!window.fb)return toast("थोड़ा रुकें…");if(isOwner)window.fb.logout();else{document.querySelectorAll(".modal").forEach(m=>m.classList.remove("on"));$("#loginm").classList.add("on")}};
+$("#lgo").onclick=async()=>{try{await window.fb.login($("#le").value.trim(),$("#lp").value);closeAll();toast("Login हो गया ✅")}catch(e){toast("Login नहीं हुआ: "+(e.code||e.message))}};
+$("#pub").onclick=async()=>{const t=$("#wt").value.trim(),b=$("#wb").value.trim();if(!t||!b)return toast("Title और text भरें");
+  try{await window.fb.save({title:t,kind:$("#wk").value,text:b,date:new Date().toISOString().slice(0,10)},editing);closeAll();toast("Publish हो गया ✅")}catch(e){toast("Error: permission/rules चेक करें")}};
+$("#socials").innerHTML=CONFIG.socials.map(s=>`<a class="btn" target="_blank" rel="noopener" href="${s.u}">${s.t}</a>`).join("");
+$("#upiTxt").textContent=CONFIG.upi;$("#phTxt").textContent=CONFIG.phone;
+$("#payBtn").href=`upi://pay?pa=${CONFIG.upi}&pn=${encodeURIComponent(CONFIG.name)}&cu=INR`;
+$("#copyUpi").onclick=async()=>{try{await navigator.clipboard.writeText(CONFIG.upi);toast("UPI ID copy हो गई")}catch(e){}};
+const img=new Image();img.alt="Payment QR";img.onload=()=>{$("#qr").innerHTML="";$("#qr").appendChild(img)};img.onerror=()=>{$("#qr").textContent="QR जल्द आएगा"};$("#qr").textContent="QR";img.src=CONFIG.qr;
+render();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,signInWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,onSnapshot,query,orderBy,addDoc,updateDoc,deleteDoc,doc,increment,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyBHGQnHp-sAiYbmIHJgBztiY66BX4Q_eck",authDomain:"ink-and-emotions.firebaseapp.com",projectId:"ink-and-emotions",storageBucket:"ink-and-emotions.firebasestorage.app",messagingSenderId:"769269134720",appId:"1:769269134720:web:7e51337ca0c83053a73d65"});
+const auth=getAuth(app),db=getFirestore(app);
+window.fb={
+  login:(e,p)=>signInWithEmailAndPassword(auth,e,p),
+  logout:()=>signOut(auth),
+  bump:(id,f,n)=>updateDoc(doc(db,"posts",id),{[f]:increment(n)}).catch(()=>{}),
+  save:(d,id)=>id?updateDoc(doc(db,"posts",id),d):addDoc(collection(db,"posts"),{...d,likes:0,views:0,created:serverTimestamp()}),
+  remove:id=>deleteDoc(doc(db,"posts",id))
+};
+onAuthStateChanged(auth,u=>{
+  const ok=!!u&&u.email===OWNER_EMAIL;
+  if(u&&!ok){toast("यह अकाउंट मालिक का नहीं है");signOut(auth)}
+  window.setOwner(ok);
+});
+onSnapshot(query(collection(db,"posts"),orderBy("created","desc")),s=>window.setPosts(s.docs.map(d=>({id:d.id,...d.data()}))),()=>window.setPosts([]));
+</script>
+
+<!-- Views counter: goatcounter.com पर free account बनाकर नीचे yourcode बदलें और comment हटाएँ
+<script data-goatcounter="https://yourcode.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
+</body>
+</html>
